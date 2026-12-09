@@ -123,6 +123,201 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .big{font-size:48px;text-align:center;margin:14px}
 footer{text-align:center;color:#777;padding:25px;font-size:13px}
 
+/* PREMIUM BLACKJACK */
+.blackjack-game{
+ background:#10100d;
+ border:1px solid #806326;
+ border-radius:20px;
+ padding:22px;
+ overflow:hidden;
+}
+.bj-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-bottom:20px;
+}
+.bj-header h2{
+ font-size:30px;
+ letter-spacing:3px;
+ margin:5px 0;
+ color:#f1ca68;
+}
+.bj-label{
+ color:#a88b4a;
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+.bj-wins{
+ color:#f1ca68;
+ background:#292315;
+ border:1px solid #715c30;
+ padding:10px 13px;
+ border-radius:10px;
+ font-weight:bold;
+}
+.bj-table{
+ background:radial-gradient(ellipse at center,#176343 0%,#10462f 60%,#092c20 100%);
+ border:7px solid #805b2b;
+ outline:2px solid #d5ad58;
+ border-radius:130px;
+ padding:30px 18px;
+ min-height:450px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-around;
+ box-shadow:inset 0 0 35px #001c10,0 8px 20px #0008;
+}
+.bj-player-name{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ color:white;
+ text-align:left;
+}
+.bj-avatar{
+ width:39px;
+ height:39px;
+ display:grid;
+ place-items:center;
+ background:#092f20;
+ border:1px solid #b99448;
+ border-radius:50%;
+ font-size:21px;
+}
+.bj-player-name b{
+ display:block;
+ color:#f5d47d;
+ letter-spacing:2px;
+}
+.bj-player-name small{
+ color:#c6d9ce;
+ font-size:11px;
+}
+.bj-cards{
+ justify-content:center;
+ align-items:center;
+ min-height:92px;
+ margin:12px 0;
+ gap:8px;
+}
+.bj-cards .playing-card{
+ width:64px;
+ height:88px;
+ border-radius:9px;
+ font-size:25px;
+ border:1px solid #ddd;
+ box-shadow:0 5px 12px #00190f99;
+ animation:bjDeal .35s ease-out;
+ position:relative;
+}
+.bj-cards .playing-card.red-card{color:#c62828}
+.bj-card-back{
+ background:repeating-linear-gradient(45deg,#173e72,#173e72 5px,#244e86 5px,#244e86 10px);
+ border:3px solid #f5e6bd!important;
+ color:#f5e6bd!important;
+ font-size:27px!important;
+}
+@keyframes bjDeal{
+ from{opacity:0;transform:translateY(-25px) rotate(-8deg) scale(.8)}
+ to{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+}
+.bj-points{
+ width:max-content;
+ margin:auto;
+ padding:7px 17px;
+ background:#082c1d;
+ border:1px solid #b18b40;
+ border-radius:30px;
+ color:#ffe39a;
+ font-weight:bold;
+}
+.bj-table-divider{
+ display:flex;
+ align-items:center;
+ gap:15px;
+ padding:10px 10%;
+ color:#e4c16e;
+ font-size:18px;
+}
+.bj-table-divider div{
+ height:1px;
+ flex:1;
+ background:linear-gradient(90deg,transparent,#d5ad58,transparent);
+}
+.bj-result{
+ margin:18px 0;
+ padding:15px;
+ text-align:center;
+ color:#f1d68e;
+ background:#211c11;
+ border:1px solid #70582b;
+ border-radius:12px;
+ font-weight:bold;
+ font-size:16px;
+}
+.bj-result.win{
+ background:#123b25;
+ border-color:#4caa70;
+ color:#b8ffd0;
+}
+.bj-result.lose{
+ background:#3a1717;
+ border-color:#a94c4c;
+ color:#ffc0c0;
+}
+.bj-result.tie{
+ background:#292315;
+ border-color:#a88b4a;
+}
+.bj-controls{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+.bj-action{
+ min-height:52px;
+ border-radius:12px;
+ font-size:14px;
+ font-weight:900;
+ transition:transform .15s,filter .15s;
+}
+.bj-action:hover:not(:disabled){
+ transform:translateY(-2px);
+ filter:brightness(1.15);
+}
+.bj-hit{background:#d8b04d;color:#171207}
+.bj-stand{
+ background:#35332b;
+ color:#fff0c8;
+ border:1px solid #9a7b3b;
+}
+.bj-new{
+ background:#164c35;
+ color:white;
+ border:1px solid #4d9b70;
+}
+.bj-action:disabled{opacity:.35;cursor:not-allowed}
+.bj-footer{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:18px;
+ margin:17px 0;
+ color:#aaa;
+ font-size:12px;
+}
+.bj-back{
+ display:block;
+ margin:12px auto 0;
+ background:#29251b;
+ color:#e7c779;
+ border:1px solid #806326;
+}
+
 /* 3D TYCOON */
 .tycoon-layout{
  display:grid;
@@ -223,6 +418,24 @@ footer{text-align:center;color:#777;padding:25px;font-size:13px}
  .balance strong{font-size:28px}
  #island3D{height:300px}
 }
+@media(max-width:550px){
+ .blackjack-game{padding:13px}
+ .bj-table{
+  border-width:4px;
+  border-radius:65px;
+  padding:22px 8px;
+  min-height:390px;
+ }
+ .bj-cards{gap:4px}
+ .bj-cards .playing-card{
+  width:47px;
+  height:68px;
+  font-size:20px;
+ }
+ .bj-controls{grid-template-columns:1fr}
+ .bj-header h2{font-size:23px}
+ .bj-wins{font-size:12px}
+}
 </style>
 </head>
 
@@ -271,29 +484,71 @@ footer{text-align:center;color:#777;padding:25px;font-size:13px}
  </article>
 </section>
 
-<!-- BLACKJACK -->
-<section id="blackjack" class="panel game">
- <h2>🃏 Blackjack</h2>
- <p>Ein Karten-Punktespiel: Es werden keine GC eingesetzt oder verloren.</p>
+<!-- PREMIUM BLACKJACK -->
+<section id="blackjack" class="panel game blackjack-game">
 
- <b>Deine Karten</b>
- <div class="hand" id="playerHand"></div>
- <span class="stats" id="playerTotal">Punkte: 0</span>
-
- <div style="margin-top:15px">
-  <b>Dealer</b>
-  <div class="hand" id="dealerHand"></div>
-  <span class="stats" id="dealerTotal">Punkte: 0</span>
+ <div class="bj-header">
+  <div>
+   <span class="bj-label">GG CASINO EXCLUSIVE</span>
+   <h2>♠ BLACKJACK</h2>
+  </div>
+  <div class="bj-wins">
+   🏆 Siege: <span id="bjWins">0</span>
+  </div>
  </div>
 
- <div class="message" id="bjMessage">Starte eine neue Runde!</div>
+ <div class="bj-table">
 
- <button id="hitBtn" onclick="hit()">Karte ziehen</button>
- <button id="standBtn" onclick="stand()">Halten</button>
- <button onclick="newRound()">Neue Runde</button>
- <button onclick="closeGames()">Zurück</button>
+  <div class="bj-dealer">
+   <div class="bj-player-name">
+    <span class="bj-avatar">🎩</span>
+    <div>
+     <b>DEALER</b>
+     <small>Der Kartengeber</small>
+    </div>
+   </div>
 
- <p class="stats">Gewonnene Runden: <span id="bjWins">0</span></p>
+   <div class="hand bj-cards" id="dealerHand"></div>
+   <div class="bj-points" id="dealerTotal">Punkte: 0</div>
+  </div>
+
+  <div class="bj-table-divider">
+   <span>♛</span>
+   <div></div>
+   <span>♛</span>
+  </div>
+
+  <div class="bj-player">
+   <div class="bj-player-name">
+    <span class="bj-avatar">👤</span>
+    <div>
+     <b>DU</b>
+     <small>Deine Karten</small>
+    </div>
+   </div>
+
+   <div class="hand bj-cards" id="playerHand"></div>
+   <div class="bj-points" id="playerTotal">Punkte: 0</div>
+  </div>
+
+ </div>
+
+ <div class="bj-result" id="bjMessage">
+  ♠ Starte eine neue Runde!
+ </div>
+
+ <div class="bj-controls">
+  <button class="bj-action bj-hit" id="hitBtn" onclick="hit()">🃏 Karte ziehen</button>
+  <button class="bj-action bj-stand" id="standBtn" onclick="stand()">✋ Halten</button>
+  <button class="bj-action bj-new" onclick="newRound()">↻ Neue Runde</button>
+ </div>
+
+ <div class="bj-footer">
+  <span>💰 Keine Einsätze</span>
+  <span>🎴 Nur virtuelle Spielpunkte</span>
+ </div>
+
+ <button class="bj-back" onclick="closeGames()">← Zurück zu den Spielen</button>
 </section>
 
 <!-- INSEL TYCOON -->
@@ -307,7 +562,6 @@ footer{text-align:center;color:#777;padding:25px;font-size:13px}
  </div>
 
  <div class="tycoon-layout">
-
   <div class="island-area">
    <div class="island-title">🏝️ DEINE 3D-INSEL</div>
    <div class="island-help">Ziehen = Drehen · Mausrad = Zoomen · Klick = Grundstück auswählen</div>
@@ -331,7 +585,6 @@ footer{text-align:center;color:#777;padding:25px;font-size:13px}
    <div id="selectedPlot">Wähle zuerst ein Grundstück auf der Insel.</div>
    <div id="buildingList"></div>
   </div>
-
  </div>
 
  <div class="message" id="tycoonMessage"></div>
@@ -408,7 +661,6 @@ data.plotBuildings=data.plotBuildings||{};
 data.coins=Math.max(0,Number(data.coins)||0);
 data.lastCollect=Number(data.lastCollect)||Date.now();
 
-// Ältere Spielstände ohne Grundstücksdaten übernehmen.
 if(Object.keys(data.plotBuildings).length===0){
  let slot=0;
  for(const b of ['kiosk','cafe','hotel','casino']){
@@ -456,7 +708,6 @@ function saveName(){
 
  data.name=n;
  save();
-
  document.getElementById('profileMessage').textContent='Spielername gespeichert!';
 }
 
@@ -495,7 +746,6 @@ function resetData(){
   selectedPlot=null;
   save();
   closeGames();
-
   document.getElementById('profileMessage').textContent='Spielstand zurückgesetzt.';
  }
 }
@@ -552,21 +802,36 @@ function draw(hand){
  hand.push(deck.pop());
 }
 
-function renderHand(id,hand){
- document.getElementById(id).innerHTML=
-  hand.map(c=>`<div class="playing-card">${c.r}${c.s}</div>`).join('');
+function renderHand(id,hand,hideSecond=false){
+ const el=document.getElementById(id);
+
+ el.innerHTML=hand.map((c,index)=>{
+  if(hideSecond&&index===1){
+   return '<div class="playing-card bj-card-back">♛</div>';
+  }
+
+  const red=['♥','♦'].includes(c.s);
+  return `<div class="playing-card ${red?'red-card':''}">${c.r}${c.s}</div>`;
+ }).join('');
 }
 
 function renderBJ(){
  renderHand('playerHand',player);
- renderHand('dealerHand',dealer);
+ renderHand('dealerHand',dealer,bj.active);
 
  document.getElementById('playerTotal').textContent='Punkte: '+value(player);
+
  document.getElementById('dealerTotal').textContent=
   'Punkte: '+(bj.active?'?':value(dealer));
 
  document.getElementById('hitBtn').disabled=!bj.active;
  document.getElementById('standBtn').disabled=!bj.active;
+}
+
+function setBJMessage(message,type=''){
+ const el=document.getElementById('bjMessage');
+ el.textContent=message;
+ el.className='bj-result'+(type?' '+type:'');
 }
 
 function newRound(){
@@ -580,7 +845,7 @@ function newRound(){
  draw(dealer);
 
  bj.active=true;
- document.getElementById('bjMessage').textContent='Du bist dran!';
+ setBJMessage('♠ Du bist dran!');
 
  renderBJ();
 
@@ -616,20 +881,18 @@ function finishBJ(){
 
  const p=value(player);
  const d=value(dealer);
- let msg;
 
  if(p>21){
-  msg='Über 21 – Dealer gewinnt diese Runde.';
+  setBJMessage('Leider über 21 – der Dealer gewinnt.','lose');
  }else if(d>21||p>d){
-  msg='Du hast gewonnen! +1 Rundensieg.';
+  setBJMessage('🏆 Du hast gewonnen! +1 Rundensieg.','win');
   data.wins++;
  }else if(p===d){
-  msg='Unentschieden!';
+  setBJMessage('🤝 Unentschieden!','tie');
  }else{
-  msg='Dealer gewinnt diese Runde.';
+  setBJMessage('Der Dealer gewinnt diese Runde.','lose');
  }
 
- document.getElementById('bjMessage').textContent=msg;
  renderBJ();
  save();
 }
@@ -740,7 +1003,6 @@ function buyBuilding(id){
  const owned=data.buildings[id]||0;
  const price=Math.floor(b.price*Math.pow(1.5,owned));
 
- // Noch nicht eingesammelte Einnahmen mit einrechnen.
  const earned=pendingTycoon();
  const available=data.coins+earned;
 
@@ -750,7 +1012,7 @@ function buyBuilding(id){
   return;
  }
 
- data.coins=available-earned+earned;
+ data.coins=available;
  data.lastCollect=Date.now();
  data.coins-=price;
 
@@ -832,7 +1094,6 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 
 container.appendChild(renderer.domElement);
 
-// Licht
 scene.add(new THREE.HemisphereLight(0xffffff,0x557744,2));
 
 const sun=new THREE.DirectionalLight(0xffffff,2);
@@ -840,7 +1101,6 @@ sun.position.set(8,15,8);
 sun.castShadow=true;
 scene.add(sun);
 
-// Wasser
 const ocean=new THREE.Mesh(
  new THREE.CylinderGeometry(8,8,0.7,64),
  new THREE.MeshStandardMaterial({color:0x238dc4})
@@ -848,7 +1108,6 @@ const ocean=new THREE.Mesh(
 ocean.position.y=-0.8;
 scene.add(ocean);
 
-// Inselboden
 const island=new THREE.Mesh(
  new THREE.CylinderGeometry(5.5,6,1.1,8),
  new THREE.MeshStandardMaterial({color:0x8c6339})
@@ -858,7 +1117,6 @@ island.castShadow=true;
 island.receiveShadow=true;
 scene.add(island);
 
-// Grasfläche
 const grass=new THREE.Mesh(
  new THREE.CylinderGeometry(5.4,5.4,0.25,8),
  new THREE.MeshStandardMaterial({color:0x65b94c})
@@ -867,7 +1125,6 @@ grass.position.y=0.5;
 grass.receiveShadow=true;
 scene.add(grass);
 
-// Grundstücke
 const plots=[];
 const plotGroup=new THREE.Group();
 scene.add(plotGroup);
@@ -893,7 +1150,6 @@ for(let i=0;i<9;i++){
  plots.push(tile);
 }
 
-// Gebäude erzeugen
 function makeBuilding(type){
  const group=new THREE.Group();
 
@@ -913,7 +1169,6 @@ function makeBuilding(type){
   height=3;
  }
 
- // Hauptgebäude
  const base=new THREE.Mesh(
   new THREE.BoxGeometry(1.25,height,1.1),
   new THREE.MeshStandardMaterial({color})
@@ -924,7 +1179,6 @@ function makeBuilding(type){
  base.receiveShadow=true;
  group.add(base);
 
- // Dach
  const roof=new THREE.Mesh(
   new THREE.ConeGeometry(1,0.7,4),
   new THREE.MeshStandardMaterial({color:0x9c492c})
@@ -935,7 +1189,6 @@ function makeBuilding(type){
  roof.castShadow=true;
  group.add(roof);
 
- // Eingang
  const door=new THREE.Mesh(
   new THREE.BoxGeometry(0.28,0.55,0.06),
   new THREE.MeshStandardMaterial({color:0x57351f})
@@ -947,13 +1200,9 @@ function makeBuilding(type){
  return group;
 }
 
-// Gebäude und Grundstücke aktualisieren
 let buildingMeshes={};
-let currentSelection=null;
 
 function updateSelection(selection){
- currentSelection=selection;
-
  plots.forEach((tile,index)=>{
   const material=tile.material;
 
@@ -995,7 +1244,6 @@ window.updateIsland3D=function(placed,selection){
  updateSelection(selection??null);
 };
 
-// Kamera
 let rotation=0;
 let tilt=0.65;
 let distance=16;
@@ -1010,7 +1258,6 @@ function updateCamera(){
  camera.lookAt(0,0,0);
 }
 
-// Maus- und Touchsteuerung
 let pointerDown=null;
 let dragging=false;
 let previousX=0;
@@ -1043,11 +1290,7 @@ renderer.domElement.addEventListener('pointermove',event=>{
 
  if(totalMove>5){
   rotation+=dx*0.008;
-
-  tilt=Math.max(
-   0.2,
-   Math.min(1.2,tilt+dy*0.005)
-  );
+  tilt=Math.max(0.2,Math.min(1.2,tilt+dy*0.005));
  }
 
  previousX=event.clientX;
@@ -1065,7 +1308,6 @@ function selectPlotAt(event){
 
  raycaster.setFromCamera(pointer,camera);
 
- // Nur Grundstücke prüfen. Gebäude blockieren den Klick nicht.
  const hits=raycaster.intersectObjects(plots,false);
 
  if(hits.length){
@@ -1094,7 +1336,6 @@ renderer.domElement.addEventListener('pointercancel',()=>{
  dragging=false;
 });
 
-// Zoomen
 renderer.domElement.addEventListener('wheel',event=>{
  event.preventDefault();
 
@@ -1104,7 +1345,6 @@ renderer.domElement.addEventListener('wheel',event=>{
  );
 },{passive:false});
 
-// Größe automatisch anpassen
 function resize(){
  const width=container.clientWidth;
  const height=container.clientHeight;
@@ -1120,10 +1360,8 @@ function resize(){
 const observer=new ResizeObserver(resize);
 observer.observe(container);
 
-// Animation
 function animate(){
  requestAnimationFrame(animate);
-
  updateCamera();
  renderer.render(scene,camera);
 }
@@ -1131,7 +1369,6 @@ function animate(){
 resize();
 animate();
 
-// Bereits gespeicherte Gebäude direkt wiederherstellen.
 window.updateIsland3D(
  window.getPlotBuildings?.()||{},
  window.getSelectedPlot?.()??null
