@@ -6,223 +6,797 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
 <title>GG CASINO – Game Lounge</title>
+
 <style>
-:root{--bg:#090909;--panel:#171717;--panel2:#201b10;--gold:#e8bd54;--gold2:#bd9135;--text:#f5f0e5;--muted:#aaa;--line:#49402d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-header{padding:22px 16px;text-align:center;border-bottom:1px solid #806326;background:linear-gradient(180deg,#17130b,#090909)}
-.logo{font-size:clamp(27px,5vw,38px);font-weight:900;color:var(--gold);letter-spacing:3px}header p{margin:7px 0 0;color:var(--muted)}
-main{max-width:1050px;margin:auto;padding:18px}.balance{background:var(--panel2);border:1px solid var(--gold2);border-radius:16px;padding:20px;text-align:center;margin:8px 0 20px}
-.balance strong{display:block;color:var(--gold);font-size:32px;margin:6px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
-h2{color:var(--gold);margin:0 0 16px;font-size:25px}h3{color:var(--gold);margin:0 0 10px}
-input{background:#101010;color:white;border:1px solid #806326;border-radius:10px;padding:13px;font-size:16px;max-width:100%;width:240px}
-button{background:var(--gold2);color:#111;border:0;border-radius:10px;padding:12px 17px;font-weight:800;font-size:15px;cursor:pointer;margin:4px}
-button:hover{background:var(--gold)}button:disabled{opacity:.4;cursor:not-allowed}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}
-.card p{color:#ddd;line-height:1.45;min-height:44px}.card h3{font-size:23px}
-.game{display:none;margin-top:18px}.game.active{display:block}.message{color:var(--gold);min-height:24px;margin:12px 0;font-weight:bold}
-.hand{display:flex;flex-wrap:wrap;gap:8px;min-height:76px;margin:12px 0}.playing-card{background:#f8f5ed;color:#171717;border-radius:10px;width:54px;height:72px;display:grid;place-items:center;font-size:23px;font-weight:bold;box-shadow:0 2px 6px #0008}
-.stats{color:var(--muted);font-size:14px}.big{font-size:48px;text-align:center;margin:14px}
+:root{
+ --bg:#090909;
+ --panel:#171717;
+ --panel2:#201b10;
+ --gold:#e8bd54;
+ --gold2:#bd9135;
+ --text:#f5f0e5;
+ --muted:#aaa;
+ --line:#49402d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+}
+header{
+ padding:22px 16px;
+ text-align:center;
+ border-bottom:1px solid #806326;
+ background:linear-gradient(180deg,#17130b,#090909);
+}
+.logo{
+ font-size:clamp(27px,5vw,38px);
+ font-weight:900;
+ color:var(--gold);
+ letter-spacing:3px;
+}
+header p{margin:7px 0 0;color:var(--muted)}
+main{max-width:1100px;margin:auto;padding:18px}
+.balance{
+ background:var(--panel2);
+ border:1px solid var(--gold2);
+ border-radius:16px;
+ padding:20px;
+ text-align:center;
+ margin:8px 0 20px;
+}
+.balance strong{
+ display:block;
+ color:var(--gold);
+ font-size:32px;
+ margin:6px 0;
+}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:20px;
+ margin:18px 0;
+}
+h2{color:var(--gold);margin:0 0 16px;font-size:25px}
+h3{color:var(--gold);margin:0 0 10px}
+input{
+ background:#101010;
+ color:white;
+ border:1px solid #806326;
+ border-radius:10px;
+ padding:13px;
+ font-size:16px;
+ max-width:100%;
+ width:240px;
+}
+button{
+ background:var(--gold2);
+ color:#111;
+ border:0;
+ border-radius:10px;
+ padding:12px 17px;
+ font-weight:800;
+ font-size:15px;
+ cursor:pointer;
+ margin:4px;
+}
+button:hover{background:var(--gold)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.games{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:14px;
+}
+.card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:20px;
+}
+.card p{color:#ddd;line-height:1.45;min-height:44px}
+.card h3{font-size:23px}
+.game{display:none;margin-top:18px}
+.game.active{display:block}
+.message{
+ color:var(--gold);
+ min-height:24px;
+ margin:12px 0;
+ font-weight:bold;
+}
+.hand{display:flex;flex-wrap:wrap;gap:8px;min-height:76px;margin:12px 0}
+.playing-card{
+ background:#f8f5ed;
+ color:#171717;
+ border-radius:10px;
+ width:54px;
+ height:72px;
+ display:grid;
+ place-items:center;
+ font-size:23px;
+ font-weight:bold;
+ box-shadow:0 2px 6px #0008;
+}
+.stats{color:var(--muted);font-size:14px}
+.big{font-size:48px;text-align:center;margin:14px}
 footer{text-align:center;color:#777;padding:25px;font-size:13px}
-@media(max-width:600px){main{padding:12px}.panel{padding:16px}.balance strong{font-size:28px}}
+
+/* INSEL-TYCOON */
+.tycoon-layout{
+ display:grid;
+ grid-template-columns:1.5fr 1fr;
+ gap:18px;
+}
+.island-area{
+ background:linear-gradient(
+  180deg,
+  #8bc9e9,
+  #d4e9f1 48%,
+  #367b48 49%,
+  #24552f
+ );
+ border:1px solid #5b7544;
+ border-radius:16px;
+ padding:20px;
+ min-height:390px;
+ overflow:hidden;
+}
+.island-title{
+ color:#173b25;
+ text-align:center;
+ font-weight:900;
+ font-size:20px;
+}
+.island{
+ margin:55px auto 35px;
+ width:210px;
+ height:210px;
+ background:linear-gradient(135deg,#83c85c,#438c39);
+ border:9px solid #72502d;
+ border-radius:25px;
+ transform:rotateX(55deg) rotateZ(-45deg);
+ box-shadow:18px 22px 0 #604326,30px 35px 30px #0006;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:5px;
+ padding:10px;
+}
+.island-tile{
+ background:#a2d66c;
+ border:2px solid #6caa4a;
+ border-radius:8px;
+ display:grid;
+ place-items:center;
+ font-size:31px;
+ transform:rotateZ(45deg) rotateX(-55deg);
+}
+.tycoon-stats{
+ display:flex;
+ justify-content:space-around;
+ gap:8px;
+ flex-wrap:wrap;
+ margin:12px 0;
+ color:#173b25;
+ font-weight:bold;
+}
+.tycoon-stats span{
+ background:#ffffffc9;
+ border-radius:9px;
+ padding:8px 12px;
+}
+.build-menu{
+ background:#111;
+ border:1px solid var(--gold2);
+ border-radius:14px;
+ padding:15px;
+}
+.building-option{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ background:#242424;
+ border:1px solid #51452d;
+ border-radius:10px;
+ padding:10px;
+ margin:9px 0;
+}
+.building-icon{font-size:30px}
+.building-info{flex:1;min-width:0}
+.building-info b{color:var(--gold)}
+.building-info small{
+ display:block;
+ color:#bbb;
+ margin-top:4px;
+}
+.building-option button{padding:9px;font-size:13px}
+.collect-button{
+ width:100%;
+ margin:12px 0;
+ background:#e8bd54;
+}
+@media(max-width:700px){
+ .tycoon-layout{grid-template-columns:1fr}
+ .island{width:175px;height:175px}
+}
+@media(max-width:600px){
+ main{padding:12px}
+ .panel{padding:16px}
+ .balance strong{font-size:28px}
+}
 </style>
 </head>
+
 <body>
-<header><div class="logo">GG CASINO</div><p>Deine Game Lounge · Spiele nur zum Spaß mit virtuellen Punkten</p></header>
+
+<header>
+ <div class="logo">GG CASINO</div>
+ <p>Deine Game Lounge · Spiele nur zum Spaß mit virtuellen Punkten</p>
+</header>
+
 <main>
-<section class="balance">Willkommen, <b id="welcomeName">Spieler</b>!<strong><span id="coins">10.000</span> GC</strong><span class="stats">Dein virtueller Kontostand</span></section>
+
+<section class="balance">
+ Willkommen, <b id="welcomeName">Spieler</b>!
+ <strong><span id="coins">10.000</span> GC</strong>
+ <span class="stats">Dein virtueller Kontostand</span>
+</section>
 
 <section class="panel">
-<h2>Dein Profil</h2>
-<input id="username" maxlength="18" placeholder="Dein Spielername">
-<button onclick="saveName()">Namen speichern</button>
-<div class="message" id="profileMessage"></div>
-<div class="stats">Dein Name und Spielstand werden auf diesem Gerät im Browser gespeichert.</div>
+ <h2>Dein Profil</h2>
+ <input id="username" maxlength="18" placeholder="Dein Spielername">
+ <button onclick="saveName()">Namen speichern</button>
+ <div class="message" id="profileMessage"></div>
+ <div class="stats">
+  Dein Name und Spielstand werden auf diesem Gerät im Browser gespeichert.
+ </div>
 </section>
 
 <h2>🎮 Spiele</h2>
+
 <section class="games">
-<article class="card"><h3>🃏 Blackjack</h3><p>Spiele eine Kartenrunde gegen den Dealer. Sammle Punkte und knacke 21!</p><button onclick="openGame('blackjack')">Spielen</button></article>
-<article class="card"><h3>🏰 Karten-Tycoon</h3><p>Sammle Karten, baue deinen Laden aus und verdiene virtuelle GC.</p><button onclick="openGame('tycoon')">Spielen</button></article>
-<article class="card"><h3>🦝 Raccoon World</h3><p>Hilf deinem Waschbären beim Sammeln von Snacks und verbessere seine Welt.</p><button onclick="openGame('raccoon')">Spielen</button></article>
+ <article class="card">
+  <h3>🃏 Blackjack</h3>
+  <p>Spiele eine Kartenrunde gegen den Dealer. Sammle Punkte und knacke 21!</p>
+  <button onclick="openGame('blackjack')">Spielen</button>
+ </article>
+
+ <article class="card">
+  <h3>🏝️ Insel-Tycoon</h3>
+  <p>Baue deine eigene Insel aus, kaufe Gebäude und verdiene virtuelle GC.</p>
+  <button onclick="openGame('tycoon')">Spielen</button>
+ </article>
+
+ <article class="card">
+  <h3>🦝 Raccoon World</h3>
+  <p>Hilf deinem Waschbären beim Sammeln von Snacks und verbessere seine Welt.</p>
+  <button onclick="openGame('raccoon')">Spielen</button>
+ </article>
 </section>
 
+<!-- BLACKJACK -->
 <section id="blackjack" class="panel game">
-<h2>🃏 Blackjack</h2>
-<p>Ein Karten-Punktespiel: Es werden keine GC eingesetzt oder verloren.</p>
-<b>Deine Karten</b><div class="hand" id="playerHand"></div>
-<span class="stats" id="playerTotal">Punkte: 0</span>
-<div style="margin-top:15px"><b>Dealer</b><div class="hand" id="dealerHand"></div>
-<span class="stats" id="dealerTotal">Punkte: 0</span></div>
-<div class="message" id="bjMessage">Starte eine neue Runde!</div>
-<button id="hitBtn" onclick="hit()">Karte ziehen</button>
-<button id="standBtn" onclick="stand()">Halten</button>
-<button onclick="newRound()">Neue Runde</button>
-<button onclick="closeGames()">Zurück</button>
-<p class="stats">Gewonnene Runden: <span id="bjWins">0</span></p>
+ <h2>🃏 Blackjack</h2>
+ <p>Ein Karten-Punktespiel: Es werden keine GC eingesetzt oder verloren.</p>
+
+ <b>Deine Karten</b>
+ <div class="hand" id="playerHand"></div>
+ <span class="stats" id="playerTotal">Punkte: 0</span>
+
+ <div style="margin-top:15px">
+  <b>Dealer</b>
+  <div class="hand" id="dealerHand"></div>
+  <span class="stats" id="dealerTotal">Punkte: 0</span>
+ </div>
+
+ <div class="message" id="bjMessage">Starte eine neue Runde!</div>
+
+ <button id="hitBtn" onclick="hit()">Karte ziehen</button>
+ <button id="standBtn" onclick="stand()">Halten</button>
+ <button onclick="newRound()">Neue Runde</button>
+ <button onclick="closeGames()">Zurück</button>
+
+ <p class="stats">
+  Gewonnene Runden: <span id="bjWins">0</span>
+ </p>
 </section>
 
+<!-- INSEL TYCOON -->
 <section id="tycoon" class="panel game">
-<h2>🏰 Karten-Tycoon</h2>
-<p>Dein Kartenladen produziert GC. Sammle Einnahmen und kaufe Upgrades.</p>
-<div class="big">🏪</div>
-<p><b>Laden-Level:</b> <span id="tycoonLevel">1</span></p>
-<p><b>GC pro Klick:</b> <span id="tycoonRate">25</span> GC</p>
-<button onclick="collectTycoon()">Einnahmen einsammeln</button>
-<button onclick="upgradeTycoon()">Upgrade kaufen (500 GC)</button>
-<div class="message" id="tycoonMessage"></div>
-<button onclick="closeGames()">Zurück</button>
+ <h2>🏝️ Insel-Tycoon</h2>
+ <p>
+  Baue deine eigene Insel aus und verdiene automatisch virtuelle GC!
+ </p>
+
+ <div class="tycoon-stats">
+  <span>💰 <span id="tycoonMoney">10.000</span> GC</span>
+  <span>⚡ <span id="tycoonIncome">0</span> GC / Sek.</span>
+ </div>
+
+ <div class="tycoon-layout">
+
+  <div class="island-area">
+   <div class="island-title">🏝️ DEINE INSEL</div>
+
+   <div class="island" id="islandTiles"></div>
+
+   <div style="text-align:center;color:#173b25;font-weight:bold">
+    Insel-Level <span id="tycoonLevel">1</span>
+   </div>
+
+   <button class="collect-button" onclick="collectTycoon()">
+    💰 Einnahmen einsammeln
+   </button>
+
+   <div style="text-align:center;color:#173b25;font-weight:bold">
+    Gesammelt: <span id="pendingIncome">0</span> GC
+   </div>
+  </div>
+
+  <div class="build-menu">
+   <h3>🏗️ Gebäude bauen</h3>
+   <div id="buildingList"></div>
+  </div>
+
+ </div>
+
+ <div class="message" id="tycoonMessage"></div>
+ <button onclick="closeGames()">Zurück zu den Spielen</button>
 </section>
 
+<!-- RACCOON -->
 <section id="raccoon" class="panel game">
-<h2>🦝 Raccoon World</h2>
-<p>Dein Waschbär liebt Snacks. Sammle Snacks und verdiene kleine Bonuspunkte.</p>
-<div class="big" id="raccoonFace">🦝</div>
-<p style="text-align:center"><b>Gesammelte Snacks:</b> <span id="snacks">0</span></p>
-<div style="text-align:center"><button onclick="feedRaccoon()">Snack sammeln (+10 GC)</button></div>
-<div class="message" id="raccoonMessage"></div>
-<button onclick="closeGames()">Zurück</button>
+ <h2>🦝 Raccoon World</h2>
+ <p>
+  Dein Waschbär liebt Snacks. Sammle Snacks und verdiene kleine Bonuspunkte.
+ </p>
+
+ <div class="big" id="raccoonFace">🦝</div>
+
+ <p style="text-align:center">
+  <b>Gesammelte Snacks:</b>
+  <span id="snacks">0</span>
+ </p>
+
+ <div style="text-align:center">
+  <button onclick="feedRaccoon()">Snack sammeln (+10 GC)</button>
+ </div>
+
+ <div class="message" id="raccoonMessage"></div>
+ <button onclick="closeGames()">Zurück</button>
 </section>
 
+<!-- STATISTIKEN -->
 <section class="panel">
-<h2>📊 Deine Statistiken</h2>
-<p>Blackjack-Rundensiege: <b id="statsWins">0</b></p>
-<p>Tycoon-Level: <b id="statsLevel">1</b></p>
-<p>Raccoon-Snacks: <b id="statsSnacks">0</b></p>
-<button onclick="resetData()" style="background:#5b3028;color:white">Spielstand zurücksetzen</button>
+ <h2>📊 Deine Statistiken</h2>
+
+ <p>Blackjack-Rundensiege: <b id="statsWins">0</b></p>
+ <p>Tycoon-Level: <b id="statsLevel">1</b></p>
+ <p>Raccoon-Snacks: <b id="statsSnacks">0</b></p>
+
+ <button onclick="resetData()" style="background:#5b3028;color:white">
+  Spielstand zurücksetzen
+ </button>
 </section>
+
 </main>
-<footer>GG CASINO · Virtuelle Spielpunkte ohne Echtgeld, Einzahlungen oder Auszahlungen.</footer>
+
+<footer>
+ GG CASINO · Virtuelle Spielpunkte ohne Echtgeld, Einzahlungen oder Auszahlungen.
+</footer>
 
 <script>
 const KEY='ggCasinoArcade_v2';
-let data={name:'',coins:10000,level:1,snacks:0,wins:0};
+
+let data={
+ name:'',
+ coins:10000,
+ level:1,
+ snacks:0,
+ wins:0,
+ buildings:{
+  kiosk:0,
+  cafe:0,
+  hotel:0,
+  casino:0
+ },
+ lastCollect:Date.now()
+};
+
 try{
  const saved=JSON.parse(localStorage.getItem(KEY)||'null');
- if(saved&&typeof saved==='object')data={...data,...saved};
+ if(saved&&typeof saved==='object'){
+  data={...data,...saved};
+ }
 }catch(e){}
 
-function fmt(n){return Number(n).toLocaleString('de-DE')}
+data.buildings={
+ kiosk:0,
+ cafe:0,
+ hotel:0,
+ casino:0,
+ ...(data.buildings||{})
+};
+
+if(!data.lastCollect)data.lastCollect=Date.now();
+
+function fmt(n){
+ return Number(n).toLocaleString('de-DE');
+}
+
 function save(){
- try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+ try{
+  localStorage.setItem(KEY,JSON.stringify(data));
+ }catch(e){}
  update();
 }
+
 function update(){
  document.getElementById('coins').textContent=fmt(data.coins);
  document.getElementById('welcomeName').textContent=data.name||'Spieler';
  document.getElementById('username').value=data.name||'';
+
  document.getElementById('bjWins').textContent=data.wins;
- document.getElementById('tycoonLevel').textContent=data.level;
- document.getElementById('tycoonRate').textContent=data.level*25;
  document.getElementById('snacks').textContent=data.snacks;
+
  document.getElementById('statsWins').textContent=data.wins;
  document.getElementById('statsLevel').textContent=data.level;
  document.getElementById('statsSnacks').textContent=data.snacks;
+
+ renderTycoon();
 }
+
 function saveName(){
  const n=document.getElementById('username').value.trim();
- if(!n){document.getElementById('profileMessage').textContent='Bitte gib einen Namen ein.';return}
- data.name=n;save();
- document.getElementById('profileMessage').textContent='Spielername gespeichert!';
+
+ if(!n){
+  document.getElementById('profileMessage').textContent=
+   'Bitte gib einen Namen ein.';
+  return;
+ }
+
+ data.name=n;
+ save();
+
+ document.getElementById('profileMessage').textContent=
+  'Spielername gespeichert!';
 }
+
 function openGame(id){
  closeGames();
  document.getElementById(id).classList.add('active');
- if(id==='blackjack'&&!bj.active)newRound();
-}
-function closeGames(){
- document.querySelectorAll('.game').forEach(x=>x.classList.remove('active'));
-}
-function resetData(){
- if(confirm('Möchtest du deinen lokalen Spielstand wirklich zurücksetzen?')){
-  data={name:'',coins:10000,level:1,snacks:0,wins:0};
-  save();closeGames();
-  document.getElementById('profileMessage').textContent='Spielstand zurückgesetzt.';
+
+ if(id==='blackjack'&&!bj.active){
+  newRound();
+ }
+
+ if(id==='tycoon'){
+  renderTycoon();
  }
 }
 
-let deck=[],player=[],dealer=[],bj={active:false};
+function closeGames(){
+ document.querySelectorAll('.game').forEach(x=>{
+  x.classList.remove('active');
+ });
+}
+
+function resetData(){
+ if(confirm('Möchtest du deinen lokalen Spielstand wirklich zurücksetzen?')){
+  data={
+   name:'',
+   coins:10000,
+   level:1,
+   snacks:0,
+   wins:0,
+   buildings:{
+    kiosk:0,
+    cafe:0,
+    hotel:0,
+    casino:0
+   },
+   lastCollect:Date.now()
+  };
+
+  save();
+  closeGames();
+
+  document.getElementById('profileMessage').textContent=
+   'Spielstand zurückgesetzt.';
+ }
+}
+
+/* BLACKJACK */
+
+let deck=[];
+let player=[];
+let dealer=[];
+let bj={active:false};
+
 function makeDeck(){
- const suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+ const suits=['♠','♥','♦','♣'];
+ const ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+
  deck=[];
- for(const s of suits)for(const r of ranks)deck.push({r,s});
+
+ for(const s of suits){
+  for(const r of ranks){
+   deck.push({r,s});
+  }
+ }
+
  for(let i=deck.length-1;i>0;i--){
   let j=Math.floor(Math.random()*(i+1));
   [deck[i],deck[j]]=[deck[j],deck[i]];
  }
 }
+
 function value(hand){
- let total=0,aces=0;
+ let total=0;
+ let aces=0;
+
  for(const c of hand){
-  if(c.r==='A'){total+=11;aces++}
-  else if(['J','Q','K'].includes(c.r))total+=10;
-  else total+=Number(c.r);
+  if(c.r==='A'){
+   total+=11;
+   aces++;
+  }else if(['J','Q','K'].includes(c.r)){
+   total+=10;
+  }else{
+   total+=Number(c.r);
+  }
  }
- while(total>21&&aces){total-=10;aces--}
+
+ while(total>21&&aces){
+  total-=10;
+  aces--;
+ }
+
  return total;
 }
-function draw(hand){hand.push(deck.pop())}
-function renderHand(id,hand){
- document.getElementById(id).innerHTML=hand.map(c=>`<div class="playing-card">${c.r}${c.s}</div>`).join('');
+
+function draw(hand){
+ hand.push(deck.pop());
 }
+
+function renderHand(id,hand){
+ document.getElementById(id).innerHTML=
+  hand.map(c=>`<div class="playing-card">${c.r}${c.s}</div>`).join('');
+}
+
 function renderBJ(){
- renderHand('playerHand',player);renderHand('dealerHand',dealer);
- document.getElementById('playerTotal').textContent='Punkte: '+value(player);
- document.getElementById('dealerTotal').textContent='Punkte: '+(bj.active?'?':value(dealer));
+ renderHand('playerHand',player);
+ renderHand('dealerHand',dealer);
+
+ document.getElementById('playerTotal').textContent=
+  'Punkte: '+value(player);
+
+ document.getElementById('dealerTotal').textContent=
+  'Punkte: '+(bj.active?'?':value(dealer));
+
  document.getElementById('hitBtn').disabled=!bj.active;
  document.getElementById('standBtn').disabled=!bj.active;
 }
+
 function newRound(){
- makeDeck();player=[];dealer=[];
- draw(player);draw(dealer);draw(player);draw(dealer);
+ makeDeck();
+
+ player=[];
+ dealer=[];
+
+ draw(player);
+ draw(dealer);
+ draw(player);
+ draw(dealer);
+
  bj.active=true;
+
  document.getElementById('bjMessage').textContent='Du bist dran!';
+
  renderBJ();
- if(value(player)===21)stand();
+
+ if(value(player)===21){
+  stand();
+ }
 }
+
 function hit(){
  if(!bj.active)return;
+
  draw(player);
- if(value(player)>=21)finishBJ();
- else renderBJ();
+
+ if(value(player)>=21){
+  finishBJ();
+ }else{
+  renderBJ();
+ }
 }
+
 function stand(){
  if(!bj.active)return;
- while(value(dealer)<17)draw(dealer);
+
+ while(value(dealer)<17){
+  draw(dealer);
+ }
+
  finishBJ();
 }
+
 function finishBJ(){
  bj.active=false;
- const p=value(player),d=value(dealer);
+
+ const p=value(player);
+ const d=value(dealer);
+
  let msg;
- if(p>21)msg='Über 21 – Dealer gewinnt diese Runde.';
- else if(d>21||p>d){msg='Du hast gewonnen! +1 Rundensieg.';data.wins++}
- else if(p===d)msg='Unentschieden!';
- else msg='Dealer gewinnt diese Runde.';
+
+ if(p>21){
+  msg='Über 21 – Dealer gewinnt diese Runde.';
+ }else if(d>21||p>d){
+  msg='Du hast gewonnen! +1 Rundensieg.';
+  data.wins++;
+ }else if(p===d){
+  msg='Unentschieden!';
+ }else{
+  msg='Dealer gewinnt diese Runde.';
+ }
+
  document.getElementById('bjMessage').textContent=msg;
- renderBJ();save();
-}
-function collectTycoon(){
- const earned=data.level*25;
- data.coins+=earned;
- document.getElementById('tycoonMessage').textContent='+'+earned+' GC eingesammelt!';
+
+ renderBJ();
  save();
 }
-function upgradeTycoon(){
- if(data.coins<500){
-  document.getElementById('tycoonMessage').textContent='Du brauchst 500 GC für das Upgrade.';
+
+/* INSEL TYCOON */
+
+const buildings=[
+ {
+  id:'kiosk',
+  name:'Snack-Kiosk',
+  icon:'🏪',
+  price:250,
+  income:2
+ },
+ {
+  id:'cafe',
+  name:'Insel-Café',
+  icon:'☕',
+  price:1000,
+  income:8
+ },
+ {
+  id:'hotel',
+  name:'Luxus-Hotel',
+  icon:'🏨',
+  price:5000,
+  income:35
+ },
+ {
+  id:'casino',
+  name:'Gold-Palast',
+  icon:'🏰',
+  price:20000,
+  income:150
+ }
+];
+
+function tycoonRate(){
+ return buildings.reduce((sum,b)=>{
+  return sum+(data.buildings[b.id]||0)*b.income;
+ },0);
+}
+
+function pendingTycoon(){
+ const seconds=Math.max(0,(Date.now()-data.lastCollect)/1000);
+ return Math.floor(seconds*tycoonRate());
+}
+
+function renderTycoon(){
+ const income=tycoonRate();
+
+ document.getElementById('tycoonMoney').textContent=fmt(data.coins);
+ document.getElementById('tycoonIncome').textContent=fmt(income);
+ document.getElementById('pendingIncome').textContent=fmt(pendingTycoon());
+ document.getElementById('tycoonLevel').textContent=data.level;
+
+ const tiles=document.getElementById('islandTiles');
+ const icons=[];
+
+ buildings.forEach(b=>{
+  for(let i=0;i<(data.buildings[b.id]||0);i++){
+   icons.push(b.icon);
+  }
+ });
+
+ const tileIcons=['🌳','🌲','🌴','🌳','🌲','🌴','🌳','🌲','🌴'];
+
+ tiles.innerHTML=tileIcons.map((fallback,i)=>
+  `<div class="island-tile">${icons[i]||fallback}</div>`
+ ).join('');
+
+ document.getElementById('buildingList').innerHTML=
+  buildings.map(b=>{
+   const owned=data.buildings[b.id]||0;
+   const price=Math.floor(b.price*Math.pow(1.5,owned));
+
+   return `
+    <div class="building-option">
+     <div class="building-icon">${b.icon}</div>
+     <div class="building-info">
+      <b>${b.name}</b>
+      <small>${b.income} GC/Sek. · Besitzt: ${owned}</small>
+      <small>Preis: ${fmt(price)} GC</small>
+     </div>
+     <button onclick="buyBuilding('${b.id}')">Bauen</button>
+    </div>
+   `;
+  }).join('');
+}
+
+function collectTycoon(){
+ const earned=pendingTycoon();
+
+ data.coins+=earned;
+ data.lastCollect=Date.now();
+
+ document.getElementById('tycoonMessage').textContent=
+  earned>0?'+'+fmt(earned)+' GC eingesammelt!':
+  'Noch keine Einnahmen gesammelt.';
+
+ save();
+}
+
+function buyBuilding(id){
+ const b=buildings.find(x=>x.id===id);
+
+ if(!b)return;
+
+ const owned=data.buildings[id]||0;
+ const price=Math.floor(b.price*Math.pow(1.5,owned));
+
+ if(data.coins<price){
+  document.getElementById('tycoonMessage').textContent=
+   'Du hast nicht genug GC!';
   return;
  }
- data.coins-=500;data.level++;
- document.getElementById('tycoonMessage').textContent='Upgrade gekauft! Dein Laden ist jetzt Level '+data.level+'.';
+
+ data.coins-=price;
+ data.buildings[id]=owned+1;
+ data.level++;
+
+ document.getElementById('tycoonMessage').textContent=
+  b.name+' wurde gebaut! 🎉';
+
  save();
 }
+
+/* RACCOON WORLD */
+
 function feedRaccoon(){
- data.snacks++;data.coins+=10;
- document.getElementById('raccoonFace').textContent=data.snacks%5===0?'🦝✨':'🦝';
- document.getElementById('raccoonMessage').textContent='Lecker! +10 GC und ein Snack gesammelt!';
+ data.snacks++;
+ data.coins+=10;
+
+ document.getElementById('raccoonFace').textContent=
+  data.snacks%5===0?'🦝✨':'🦝';
+
+ document.getElementById('raccoonMessage').textContent=
+  'Lecker! +10 GC und ein Snack gesammelt!';
+
  save();
 }
+
+/* AUTOMATISCHE TYCOON-ANZEIGE */
+
+setInterval(()=>{
+ const tycoon=document.getElementById('tycoon');
+
+ if(tycoon.classList.contains('active')){
+  renderTycoon();
+ }
+},1000);
+
 update();
 </script>
+
 </body>
 </html>
