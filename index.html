@@ -9,225 +9,59 @@
 
 <style>
 :root{
- --bg:#090909;
- --panel:#171717;
- --panel2:#201b10;
- --gold:#e8bd54;
- --gold2:#bd9135;
- --text:#f5f0e5;
- --muted:#aaa;
- --line:#49402d;
+ --bg:#090909;--panel:#171717;--panel2:#201b10;
+ --gold:#e8bd54;--gold2:#bd9135;--text:#f5f0e5;
+ --muted:#aaa;--line:#49402d;
 }
 *{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Arial,Helvetica,sans-serif;
-}
-header{
- padding:22px 16px;
- text-align:center;
- border-bottom:1px solid #806326;
- background:linear-gradient(180deg,#17130b,#090909);
-}
-.logo{
- font-size:clamp(27px,5vw,38px);
- font-weight:900;
- color:var(--gold);
- letter-spacing:3px;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{padding:22px 16px;text-align:center;border-bottom:1px solid #806326;background:linear-gradient(180deg,#17130b,#090909)}
+.logo{font-size:clamp(27px,5vw,38px);font-weight:900;color:var(--gold);letter-spacing:3px}
 header p{margin:7px 0 0;color:var(--muted)}
 main{max-width:1100px;margin:auto;padding:18px}
-.balance{
- background:var(--panel2);
- border:1px solid var(--gold2);
- border-radius:16px;
- padding:20px;
- text-align:center;
- margin:8px 0 20px;
-}
-.balance strong{
- display:block;
- color:var(--gold);
- font-size:32px;
- margin:6px 0;
-}
-.panel{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:16px;
- padding:20px;
- margin:18px 0;
-}
+.balance{background:var(--panel2);border:1px solid var(--gold2);border-radius:16px;padding:20px;text-align:center;margin:8px 0 20px}
+.balance strong{display:block;color:var(--gold);font-size:32px;margin:6px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
 h2{color:var(--gold);margin:0 0 16px;font-size:25px}
 h3{color:var(--gold);margin:0 0 10px}
-input{
- background:#101010;
- color:white;
- border:1px solid #806326;
- border-radius:10px;
- padding:13px;
- font-size:16px;
- max-width:100%;
- width:240px;
-}
-button{
- background:var(--gold2);
- color:#111;
- border:0;
- border-radius:10px;
- padding:12px 17px;
- font-weight:800;
- font-size:15px;
- cursor:pointer;
- margin:4px;
-}
+input{background:#101010;color:white;border:1px solid #806326;border-radius:10px;padding:13px;font-size:16px;max-width:100%;width:240px}
+button{background:var(--gold2);color:#111;border:0;border-radius:10px;padding:12px 17px;font-weight:800;font-size:15px;cursor:pointer;margin:4px}
 button:hover{background:var(--gold)}
 button:disabled{opacity:.4;cursor:not-allowed}
-.games{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:14px;
-}
-.card{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:15px;
- padding:20px;
-}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}
 .card p{color:#ddd;line-height:1.45;min-height:44px}
 .card h3{font-size:23px}
 .game{display:none;margin-top:18px}
 .game.active{display:block}
-.message{
- color:var(--gold);
- min-height:24px;
- margin:12px 0;
- font-weight:bold;
-}
+.message{color:var(--gold);min-height:24px;margin:12px 0;font-weight:bold}
 .hand{display:flex;flex-wrap:wrap;gap:8px;min-height:76px;margin:12px 0}
-.playing-card{
- background:#f8f5ed;
- color:#171717;
- border-radius:10px;
- width:54px;
- height:72px;
- display:grid;
- place-items:center;
- font-size:23px;
- font-weight:bold;
- box-shadow:0 2px 6px #0008;
-}
+.playing-card{background:#f8f5ed;color:#171717;border-radius:10px;width:54px;height:72px;display:grid;place-items:center;font-size:23px;font-weight:bold;box-shadow:0 2px 6px #0008}
 .stats{color:var(--muted);font-size:14px}
 .big{font-size:48px;text-align:center;margin:14px}
 footer{text-align:center;color:#777;padding:25px;font-size:13px}
 
-/* INSEL-TYCOON */
-.tycoon-layout{
- display:grid;
- grid-template-columns:1.5fr 1fr;
- gap:18px;
-}
-.island-area{
- background:linear-gradient(
-  180deg,
-  #8bc9e9,
-  #d4e9f1 48%,
-  #367b48 49%,
-  #24552f
- );
- border:1px solid #5b7544;
- border-radius:16px;
- padding:20px;
- min-height:390px;
- overflow:hidden;
-}
-.island-title{
- color:#173b25;
- text-align:center;
- font-weight:900;
- font-size:20px;
-}
-.island{
- margin:55px auto 35px;
- width:210px;
- height:210px;
- background:linear-gradient(135deg,#83c85c,#438c39);
- border:9px solid #72502d;
- border-radius:25px;
- transform:rotateX(55deg) rotateZ(-45deg);
- box-shadow:18px 22px 0 #604326,30px 35px 30px #0006;
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:5px;
- padding:10px;
-}
-.island-tile{
- background:#a2d66c;
- border:2px solid #6caa4a;
- border-radius:8px;
- display:grid;
- place-items:center;
- font-size:31px;
- transform:rotateZ(45deg) rotateX(-55deg);
-}
-.tycoon-stats{
- display:flex;
- justify-content:space-around;
- gap:8px;
- flex-wrap:wrap;
- margin:12px 0;
- color:#173b25;
- font-weight:bold;
-}
-.tycoon-stats span{
- background:#ffffffc9;
- border-radius:9px;
- padding:8px 12px;
-}
-.build-menu{
- background:#111;
- border:1px solid var(--gold2);
- border-radius:14px;
- padding:15px;
-}
-.building-option{
- display:flex;
- align-items:center;
- gap:10px;
- background:#242424;
- border:1px solid #51452d;
- border-radius:10px;
- padding:10px;
- margin:9px 0;
-}
+/* 3D INSEL-TYCOON */
+.tycoon-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.island-area{background:linear-gradient(#83c8e9,#d4e9f1);border:1px solid #5b7544;border-radius:16px;padding:15px;min-height:420px;overflow:hidden}
+.island-title{color:#173b25;text-align:center;font-weight:900;font-size:20px}
+#island3D{width:100%;height:350px;display:block;border-radius:12px;overflow:hidden;cursor:grab;touch-action:none}
+#island3D:active{cursor:grabbing}
+.tycoon-stats{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;margin:12px 0;color:#173b25;font-weight:bold}
+.tycoon-stats span{background:#ffffffc9;border-radius:9px;padding:8px 12px}
+.build-menu{background:#111;border:1px solid var(--gold2);border-radius:14px;padding:15px}
+.building-option{display:flex;align-items:center;gap:10px;background:#242424;border:1px solid #51452d;border-radius:10px;padding:10px;margin:9px 0}
 .building-icon{font-size:30px}
 .building-info{flex:1;min-width:0}
 .building-info b{color:var(--gold)}
-.building-info small{
- display:block;
- color:#bbb;
- margin-top:4px;
-}
+.building-info small{display:block;color:#bbb;margin-top:4px}
 .building-option button{padding:9px;font-size:13px}
-.collect-button{
- width:100%;
- margin:12px 0;
- background:#e8bd54;
-}
-@media(max-width:700px){
- .tycoon-layout{grid-template-columns:1fr}
- .island{width:175px;height:175px}
-}
-@media(max-width:600px){
- main{padding:12px}
- .panel{padding:16px}
- .balance strong{font-size:28px}
-}
+.collect-button{width:100%;margin:12px 0;background:#e8bd54}
+#selectedPlot{color:#e8bd54;margin:10px 0;font-weight:bold}
+@media(max-width:700px){.tycoon-layout{grid-template-columns:1fr}}
+@media(max-width:600px){main{padding:12px}.panel{padding:16px}.balance strong{font-size:28px}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -236,7 +70,6 @@ footer{text-align:center;color:#777;padding:25px;font-size:13px}
 </header>
 
 <main>
-
 <section class="balance">
  Willkommen, <b id="welcomeName">Spieler</b>!
  <strong><span id="coins">10.000</span> GC</strong>
@@ -248,26 +81,21 @@ footer{text-align:center;color:#777;padding:25px;font-size:13px}
  <input id="username" maxlength="18" placeholder="Dein Spielername">
  <button onclick="saveName()">Namen speichern</button>
  <div class="message" id="profileMessage"></div>
- <div class="stats">
-  Dein Name und Spielstand werden auf diesem Gerät im Browser gespeichert.
- </div>
+ <div class="stats">Dein Name und Spielstand werden auf diesem Gerät im Browser gespeichert.</div>
 </section>
 
 <h2>🎮 Spiele</h2>
-
 <section class="games">
  <article class="card">
   <h3>🃏 Blackjack</h3>
   <p>Spiele eine Kartenrunde gegen den Dealer. Sammle Punkte und knacke 21!</p>
   <button onclick="openGame('blackjack')">Spielen</button>
  </article>
-
  <article class="card">
   <h3>🏝️ Insel-Tycoon</h3>
-  <p>Baue deine eigene Insel aus, kaufe Gebäude und verdiene virtuelle GC.</p>
+  <p>Baue deine eigene 3D-Insel aus und verdiene virtuelle GC.</p>
   <button onclick="openGame('tycoon')">Spielen</button>
  </article>
-
  <article class="card">
   <h3>🦝 Raccoon World</h3>
   <p>Hilf deinem Waschbären beim Sammeln von Snacks und verbessere seine Welt.</p>
@@ -275,111 +103,73 @@ footer{text-align:center;color:#777;padding:25px;font-size:13px}
  </article>
 </section>
 
-<!-- BLACKJACK -->
 <section id="blackjack" class="panel game">
  <h2>🃏 Blackjack</h2>
  <p>Ein Karten-Punktespiel: Es werden keine GC eingesetzt oder verloren.</p>
-
  <b>Deine Karten</b>
  <div class="hand" id="playerHand"></div>
  <span class="stats" id="playerTotal">Punkte: 0</span>
-
  <div style="margin-top:15px">
   <b>Dealer</b>
   <div class="hand" id="dealerHand"></div>
   <span class="stats" id="dealerTotal">Punkte: 0</span>
  </div>
-
  <div class="message" id="bjMessage">Starte eine neue Runde!</div>
-
  <button id="hitBtn" onclick="hit()">Karte ziehen</button>
  <button id="standBtn" onclick="stand()">Halten</button>
  <button onclick="newRound()">Neue Runde</button>
  <button onclick="closeGames()">Zurück</button>
-
- <p class="stats">
-  Gewonnene Runden: <span id="bjWins">0</span>
- </p>
+ <p class="stats">Gewonnene Runden: <span id="bjWins">0</span></p>
 </section>
 
-<!-- INSEL TYCOON -->
 <section id="tycoon" class="panel game">
  <h2>🏝️ Insel-Tycoon</h2>
- <p>
-  Baue deine eigene Insel aus und verdiene automatisch virtuelle GC!
- </p>
-
+ <p>Baue deine eigene Insel aus und verdiene automatisch virtuelle GC!</p>
  <div class="tycoon-stats">
   <span>💰 <span id="tycoonMoney">10.000</span> GC</span>
   <span>⚡ <span id="tycoonIncome">0</span> GC / Sek.</span>
  </div>
-
  <div class="tycoon-layout">
-
   <div class="island-area">
-   <div class="island-title">🏝️ DEINE INSEL</div>
-
-   <div class="island" id="islandTiles"></div>
-
+   <div class="island-title">🏝️ DEINE 3D-INSEL</div>
+   <div id="island3D"></div>
    <div style="text-align:center;color:#173b25;font-weight:bold">
     Insel-Level <span id="tycoonLevel">1</span>
    </div>
-
-   <button class="collect-button" onclick="collectTycoon()">
-    💰 Einnahmen einsammeln
-   </button>
-
+   <button class="collect-button" onclick="collectTycoon()">💰 Einnahmen einsammeln</button>
    <div style="text-align:center;color:#173b25;font-weight:bold">
     Gesammelt: <span id="pendingIncome">0</span> GC
    </div>
   </div>
-
   <div class="build-menu">
    <h3>🏗️ Gebäude bauen</h3>
+   <div id="selectedPlot">Wähle zuerst ein Grundstück auf der Insel.</div>
    <div id="buildingList"></div>
   </div>
-
  </div>
-
  <div class="message" id="tycoonMessage"></div>
  <button onclick="closeGames()">Zurück zu den Spielen</button>
 </section>
 
-<!-- RACCOON -->
 <section id="raccoon" class="panel game">
  <h2>🦝 Raccoon World</h2>
- <p>
-  Dein Waschbär liebt Snacks. Sammle Snacks und verdiene kleine Bonuspunkte.
- </p>
-
+ <p>Dein Waschbär liebt Snacks. Sammle Snacks und verdiene kleine Bonuspunkte.</p>
  <div class="big" id="raccoonFace">🦝</div>
-
- <p style="text-align:center">
-  <b>Gesammelte Snacks:</b>
-  <span id="snacks">0</span>
- </p>
-
+ <p style="text-align:center"><b>Gesammelte Snacks:</b> <span id="snacks">0</span></p>
  <div style="text-align:center">
   <button onclick="feedRaccoon()">Snack sammeln (+10 GC)</button>
  </div>
-
  <div class="message" id="raccoonMessage"></div>
  <button onclick="closeGames()">Zurück</button>
 </section>
 
-<!-- STATISTIKEN -->
 <section class="panel">
  <h2>📊 Deine Statistiken</h2>
-
  <p>Blackjack-Rundensiege: <b id="statsWins">0</b></p>
  <p>Tycoon-Level: <b id="statsLevel">1</b></p>
  <p>Raccoon-Snacks: <b id="statsSnacks">0</b></p>
-
- <button onclick="resetData()" style="background:#5b3028;color:white">
-  Spielstand zurücksetzen
- </button>
+ <button onclick="resetData()" style="background:#5b3028;color:white">Spielstand zurücksetzen</button>
 </section>
-
 </main>
 
 <footer>
@@ -395,40 +185,33 @@ let data={
  level:1,
  snacks:0,
  wins:0,
- buildings:{
-  kiosk:0,
-  cafe:0,
-  hotel:0,
-  casino:0
- },
+ buildings:{kiosk:0,cafe:0,hotel:0,casino:0},
+ plotBuildings:{},
  lastCollect:Date.now()
 };
 
 try{
  const saved=JSON.parse(localStorage.getItem(KEY)||'null');
- if(saved&&typeof saved==='object'){
-  data={...data,...saved};
- }
+ if(saved&&typeof saved==='object') data={...data,...saved};
 }catch(e){}
 
 data.buildings={
- kiosk:0,
- cafe:0,
- hotel:0,
- casino:0,
+ kiosk:0,cafe:0,hotel:0,casino:0,
  ...(data.buildings||{})
 };
-
-if(!data.lastCollect)data.lastCollect=Date.now();
+data.plotBuildings=data.plotBuildings||{};
+data.lastCollect=Number(data.lastCollect)||Date.now();
 
 function fmt(n){
- return Number(n).toLocaleString('de-DE');
+ return Math.floor(Number(n)||0).toLocaleString('de-DE');
 }
 
 function save(){
  try{
   localStorage.setItem(KEY,JSON.stringify(data));
- }catch(e){}
+ }catch(e){
+  console.warn('Speichern fehlgeschlagen:',e);
+ }
  update();
 }
 
@@ -436,74 +219,48 @@ function update(){
  document.getElementById('coins').textContent=fmt(data.coins);
  document.getElementById('welcomeName').textContent=data.name||'Spieler';
  document.getElementById('username').value=data.name||'';
-
  document.getElementById('bjWins').textContent=data.wins;
  document.getElementById('snacks').textContent=data.snacks;
-
  document.getElementById('statsWins').textContent=data.wins;
  document.getElementById('statsLevel').textContent=data.level;
  document.getElementById('statsSnacks').textContent=data.snacks;
-
  renderTycoon();
 }
 
 function saveName(){
  const n=document.getElementById('username').value.trim();
-
  if(!n){
-  document.getElementById('profileMessage').textContent=
-   'Bitte gib einen Namen ein.';
+  document.getElementById('profileMessage').textContent='Bitte gib einen Namen ein.';
   return;
  }
-
  data.name=n;
  save();
-
- document.getElementById('profileMessage').textContent=
-  'Spielername gespeichert!';
+ document.getElementById('profileMessage').textContent='Spielername gespeichert!';
 }
 
 function openGame(id){
  closeGames();
  document.getElementById(id).classList.add('active');
-
- if(id==='blackjack'&&!bj.active){
-  newRound();
- }
-
- if(id==='tycoon'){
-  renderTycoon();
- }
+ if(id==='blackjack'&&!bj.active)newRound();
+ if(id==='tycoon')renderTycoon();
 }
 
 function closeGames(){
- document.querySelectorAll('.game').forEach(x=>{
-  x.classList.remove('active');
- });
+ document.querySelectorAll('.game').forEach(x=>x.classList.remove('active'));
 }
 
 function resetData(){
  if(confirm('Möchtest du deinen lokalen Spielstand wirklich zurücksetzen?')){
   data={
-   name:'',
-   coins:10000,
-   level:1,
-   snacks:0,
-   wins:0,
-   buildings:{
-    kiosk:0,
-    cafe:0,
-    hotel:0,
-    casino:0
-   },
+   name:'',coins:10000,level:1,snacks:0,wins:0,
+   buildings:{kiosk:0,cafe:0,hotel:0,casino:0},
+   plotBuildings:{},
    lastCollect:Date.now()
   };
-
+  selectedPlot=null;
   save();
   closeGames();
-
-  document.getElementById('profileMessage').textContent=
-   'Spielstand zurückgesetzt.';
+  document.getElementById('profileMessage').textContent='Spielstand zurückgesetzt.';
  }
 }
 
@@ -517,47 +274,28 @@ let bj={active:false};
 function makeDeck(){
  const suits=['♠','♥','♦','♣'];
  const ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-
  deck=[];
-
  for(const s of suits){
-  for(const r of ranks){
-   deck.push({r,s});
-  }
+  for(const r of ranks)deck.push({r,s});
  }
-
  for(let i=deck.length-1;i>0;i--){
-  let j=Math.floor(Math.random()*(i+1));
+  const j=Math.floor(Math.random()*(i+1));
   [deck[i],deck[j]]=[deck[j],deck[i]];
  }
 }
 
 function value(hand){
- let total=0;
- let aces=0;
-
+ let total=0,aces=0;
  for(const c of hand){
-  if(c.r==='A'){
-   total+=11;
-   aces++;
-  }else if(['J','Q','K'].includes(c.r)){
-   total+=10;
-  }else{
-   total+=Number(c.r);
-  }
+  if(c.r==='A'){total+=11;aces++;}
+  else if(['J','Q','K'].includes(c.r))total+=10;
+  else total+=Number(c.r);
  }
-
- while(total>21&&aces){
-  total-=10;
-  aces--;
- }
-
+ while(total>21&&aces){total-=10;aces--;}
  return total;
 }
 
-function draw(hand){
- hand.push(deck.pop());
-}
+function draw(hand){hand.push(deck.pop());}
 
 function renderHand(id,hand){
  document.getElementById(id).innerHTML=
@@ -567,123 +305,67 @@ function renderHand(id,hand){
 function renderBJ(){
  renderHand('playerHand',player);
  renderHand('dealerHand',dealer);
-
- document.getElementById('playerTotal').textContent=
-  'Punkte: '+value(player);
-
- document.getElementById('dealerTotal').textContent=
-  'Punkte: '+(bj.active?'?':value(dealer));
-
+ document.getElementById('playerTotal').textContent='Punkte: '+value(player);
+ document.getElementById('dealerTotal').textContent='Punkte: '+(bj.active?'?':value(dealer));
  document.getElementById('hitBtn').disabled=!bj.active;
  document.getElementById('standBtn').disabled=!bj.active;
 }
 
 function newRound(){
  makeDeck();
-
  player=[];
  dealer=[];
-
- draw(player);
- draw(dealer);
- draw(player);
- draw(dealer);
-
+ draw(player);draw(dealer);draw(player);draw(dealer);
  bj.active=true;
-
  document.getElementById('bjMessage').textContent='Du bist dran!';
-
  renderBJ();
-
- if(value(player)===21){
-  stand();
- }
+ if(value(player)===21)stand();
 }
 
 function hit(){
  if(!bj.active)return;
-
  draw(player);
-
- if(value(player)>=21){
-  finishBJ();
- }else{
-  renderBJ();
- }
+ if(value(player)>=21)finishBJ();
+ else renderBJ();
 }
 
 function stand(){
  if(!bj.active)return;
-
- while(value(dealer)<17){
-  draw(dealer);
- }
-
+ while(value(dealer)<17)draw(dealer);
  finishBJ();
 }
 
 function finishBJ(){
  bj.active=false;
-
- const p=value(player);
- const d=value(dealer);
-
+ const p=value(player),d=value(dealer);
  let msg;
 
- if(p>21){
-  msg='Über 21 – Dealer gewinnt diese Runde.';
- }else if(d>21||p>d){
+ if(p>21)msg='Über 21 – Dealer gewinnt diese Runde.';
+ else if(d>21||p>d){
   msg='Du hast gewonnen! +1 Rundensieg.';
   data.wins++;
- }else if(p===d){
-  msg='Unentschieden!';
- }else{
-  msg='Dealer gewinnt diese Runde.';
- }
+ }else if(p===d)msg='Unentschieden!';
+ else msg='Dealer gewinnt diese Runde.';
 
  document.getElementById('bjMessage').textContent=msg;
-
  renderBJ();
  save();
 }
 
-/* INSEL TYCOON */
+/* INSEL-TYCOON */
 
 const buildings=[
- {
-  id:'kiosk',
-  name:'Snack-Kiosk',
-  icon:'🏪',
-  price:250,
-  income:2
- },
- {
-  id:'cafe',
-  name:'Insel-Café',
-  icon:'☕',
-  price:1000,
-  income:8
- },
- {
-  id:'hotel',
-  name:'Luxus-Hotel',
-  icon:'🏨',
-  price:5000,
-  income:35
- },
- {
-  id:'casino',
-  name:'Gold-Palast',
-  icon:'🏰',
-  price:20000,
-  income:150
- }
+ {id:'kiosk',name:'Snack-Kiosk',icon:'🏪',price:250,income:2},
+ {id:'cafe',name:'Insel-Café',icon:'☕',price:1000,income:8},
+ {id:'hotel',name:'Luxus-Hotel',icon:'🏨',price:5000,income:35},
+ {id:'casino',name:'Gold-Palast',icon:'🏰',price:20000,income:150}
 ];
 
+let selectedPlot=null;
+
 function tycoonRate(){
- return buildings.reduce((sum,b)=>{
-  return sum+(data.buildings[b.id]||0)*b.income;
- },0);
+ return buildings.reduce((sum,b)=>
+  sum+(data.buildings[b.id]||0)*b.income,0);
 }
 
 function pendingTycoon(){
@@ -693,79 +375,86 @@ function pendingTycoon(){
 
 function renderTycoon(){
  const income=tycoonRate();
-
  document.getElementById('tycoonMoney').textContent=fmt(data.coins);
  document.getElementById('tycoonIncome').textContent=fmt(income);
  document.getElementById('pendingIncome').textContent=fmt(pendingTycoon());
  document.getElementById('tycoonLevel').textContent=data.level;
 
- const tiles=document.getElementById('islandTiles');
- const icons=[];
-
- buildings.forEach(b=>{
-  for(let i=0;i<(data.buildings[b.id]||0);i++){
-   icons.push(b.icon);
-  }
- });
-
- const tileIcons=['🌳','🌲','🌴','🌳','🌲','🌴','🌳','🌲','🌴'];
-
- tiles.innerHTML=tileIcons.map((fallback,i)=>
-  `<div class="island-tile">${icons[i]||fallback}</div>`
- ).join('');
-
  document.getElementById('buildingList').innerHTML=
-  buildings.map(b=>{
-   const owned=data.buildings[b.id]||0;
-   const price=Math.floor(b.price*Math.pow(1.5,owned));
-
-   return `
-    <div class="building-option">
-     <div class="building-icon">${b.icon}</div>
-     <div class="building-info">
-      <b>${b.name}</b>
-      <small>${b.income} GC/Sek. · Besitzt: ${owned}</small>
-      <small>Preis: ${fmt(price)} GC</small>
-     </div>
-     <button onclick="buyBuilding('${b.id}')">Bauen</button>
+ buildings.map(b=>{
+  const owned=data.buildings[b.id]||0;
+  const price=Math.floor(b.price*Math.pow(1.5,owned));
+  return `
+   <div class="building-option">
+    <div class="building-icon">${b.icon}</div>
+    <div class="building-info">
+     <b>${b.name}</b>
+     <small>${b.income} GC/Sek. · Besitzt: ${owned}</small>
+     <small>Preis: ${fmt(price)} GC</small>
     </div>
-   `;
-  }).join('');
+    <button onclick="buyBuilding('${b.id}')">Bauen</button>
+   </div>
+  `;
+ }).join('');
+
+ if(window.updateIsland3D)window.updateIsland3D(data.plotBuildings);
 }
 
-function collectTycoon(){
- const earned=pendingTycoon();
-
- data.coins+=earned;
- data.lastCollect=Date.now();
-
- document.getElementById('tycoonMessage').textContent=
-  earned>0?'+'+fmt(earned)+' GC eingesammelt!':
-  'Noch keine Einnahmen gesammelt.';
-
- save();
+function selectPlot(index){
+ if(data.plotBuildings[index]){
+  document.getElementById('selectedPlot').textContent='Dieses Grundstück ist bereits bebaut.';
+  return;
+ }
+ selectedPlot=index;
+ document.getElementById('selectedPlot').textContent=
+  'Grundstück '+(index+1)+' ausgewählt. Jetzt Gebäude wählen!';
 }
+window.selectPlot=selectPlot;
 
 function buyBuilding(id){
  const b=buildings.find(x=>x.id===id);
-
  if(!b)return;
+
+ if(selectedPlot===null){
+  document.getElementById('tycoonMessage').textContent=
+   'Klicke zuerst ein freies Grundstück auf der Insel an!';
+  return;
+ }
 
  const owned=data.buildings[id]||0;
  const price=Math.floor(b.price*Math.pow(1.5,owned));
 
  if(data.coins<price){
-  document.getElementById('tycoonMessage').textContent=
-   'Du hast nicht genug GC!';
+  document.getElementById('tycoonMessage').textContent='Du hast nicht genug GC!';
   return;
  }
 
+ // Bisherige Einnahmen vor dem Bau sichern.
+ data.coins+=pendingTycoon();
+ data.lastCollect=Date.now();
+
  data.coins-=price;
  data.buildings[id]=owned+1;
+ data.plotBuildings[selectedPlot]=id;
  data.level++;
 
  document.getElementById('tycoonMessage').textContent=
   b.name+' wurde gebaut! 🎉';
+
+ selectedPlot=null;
+ document.getElementById('selectedPlot').textContent=
+  'Wähle ein weiteres Grundstück.';
+
+ save();
+}
+
+function collectTycoon(){
+ const earned=pendingTycoon();
+ data.coins+=earned;
+ data.lastCollect=Date.now();
+
+ document.getElementById('tycoonMessage').textContent=
+  earned>0?'+'+fmt(earned)+' GC eingesammelt!':'Noch keine Einnahmen gesammelt.';
 
  save();
 }
@@ -775,27 +464,234 @@ function buyBuilding(id){
 function feedRaccoon(){
  data.snacks++;
  data.coins+=10;
-
  document.getElementById('raccoonFace').textContent=
   data.snacks%5===0?'🦝✨':'🦝';
-
  document.getElementById('raccoonMessage').textContent=
   'Lecker! +10 GC und ein Snack gesammelt!';
-
  save();
 }
 
-/* AUTOMATISCHE TYCOON-ANZEIGE */
+/* AUTOMATISCHE ANZEIGE */
 
 setInterval(()=>{
  const tycoon=document.getElementById('tycoon');
-
- if(tycoon.classList.contains('active')){
-  renderTycoon();
- }
+ if(tycoon.classList.contains('active'))renderTycoon();
 },1000);
 
 update();
+</script>
+
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+const container=document.getElementById('island3D');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x83c8e9);
+
+const camera=new THREE.PerspectiveCamera(45,1,0.1,1000);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x557744,2));
+
+const sun=new THREE.DirectionalLight(0xffffff,2);
+sun.position.set(8,15,8);
+sun.castShadow=true;
+scene.add(sun);
+
+// Wasser
+const ocean=new THREE.Mesh(
+ new THREE.CylinderGeometry(8,8,0.7,64),
+ new THREE.MeshStandardMaterial({color:0x238dc4})
+);
+ocean.position.y=-0.8;
+scene.add(ocean);
+
+// Inselboden
+const island=new THREE.Mesh(
+ new THREE.CylinderGeometry(5.5,6,1.1,8),
+ new THREE.MeshStandardMaterial({color:0x8c6339})
+);
+island.position.y=-0.15;
+island.castShadow=true;
+scene.add(island);
+
+// Grasfläche
+const grass=new THREE.Mesh(
+ new THREE.CylinderGeometry(5.4,5.4,0.25,8),
+ new THREE.MeshStandardMaterial({color:0x65b94c})
+);
+grass.position.y=0.5;
+scene.add(grass);
+
+// Grundstücke
+const plots=[];
+const plotGroup=new THREE.Group();
+scene.add(plotGroup);
+
+for(let i=0;i<9;i++){
+ const x=(i%3-1)*2.5;
+ const z=(Math.floor(i/3)-1)*2.5;
+
+ const tile=new THREE.Mesh(
+  new THREE.BoxGeometry(2.1,0.12,2.1),
+  new THREE.MeshStandardMaterial({color:0x9bd66c})
+ );
+
+ tile.position.set(x,0.68,z);
+ tile.userData.plot=i;
+ tile.castShadow=true;
+ tile.receiveShadow=true;
+ plotGroup.add(tile);
+ plots.push(tile);
+}
+
+// Gebäude
+function makeBuilding(type){
+ const group=new THREE.Group();
+ let color=0xd6a34d,height=1.2;
+
+ if(type==='cafe'){color=0xc58b52;height=1.6;}
+ if(type==='hotel'){color=0xe7e2d4;height=2.4;}
+ if(type==='casino'){color=0xd7b33e;height=3;}
+
+ const base=new THREE.Mesh(
+  new THREE.BoxGeometry(1.25,height,1.1),
+  new THREE.MeshStandardMaterial({color})
+ );
+ base.position.y=height/2+0.08;
+ base.castShadow=true;
+ group.add(base);
+
+ const roof=new THREE.Mesh(
+  new THREE.ConeGeometry(1,0.7,4),
+  new THREE.MeshStandardMaterial({color:0x9c492c})
+ );
+ roof.position.y=height+0.45;
+ roof.rotation.y=Math.PI/4;
+ group.add(roof);
+
+ return group;
+}
+
+let buildingMeshes={};
+
+window.updateIsland3D=function(placed){
+ for(const mesh of Object.values(buildingMeshes)){
+  plotGroup.remove(mesh);
+ }
+ buildingMeshes={};
+
+ for(const [index,type] of Object.entries(placed||{})){
+  const tile=plots[Number(index)];
+  if(!tile)continue;
+
+  const mesh=makeBuilding(type);
+  mesh.position.set(tile.position.x,0.7,tile.position.z);
+  plotGroup.add(mesh);
+  buildingMeshes[index]=mesh;
+ }
+};
+
+// Grundstücke anklicken
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+
+let pointerDown=null;
+
+renderer.domElement.addEventListener('pointerdown',e=>{
+ pointerDown={x:e.clientX,y:e.clientY};
+});
+
+renderer.domElement.addEventListener('pointerup',e=>{
+ if(!pointerDown)return;
+
+ const moved=Math.hypot(
+  e.clientX-pointerDown.x,
+  e.clientY-pointerDown.y
+ );
+ pointerDown=null;
+
+ if(moved>6)return;
+
+ const rect=renderer.domElement.getBoundingClientRect();
+ pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+ pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+
+ raycaster.setFromCamera(pointer,camera);
+ const hits=raycaster.intersectObjects(plots);
+
+ if(hits.length){
+  window.selectPlot(hits[0].object.userData.plot);
+ }
+});
+
+// Kamera drehen und zoomen
+let dragging=false;
+let previousX=0;
+let previousY=0;
+let rotation=0;
+let tilt=0.65;
+let distance=16;
+
+renderer.domElement.addEventListener('pointerdown',e=>{
+ dragging=true;
+ previousX=e.clientX;
+ previousY=e.clientY;
+});
+
+window.addEventListener('pointerup',()=>dragging=false);
+
+renderer.domElement.addEventListener('pointermove',e=>{
+ if(!dragging)return;
+
+ rotation+=(e.clientX-previousX)*0.008;
+ tilt=Math.max(0.2,Math.min(1.2,
+  tilt+(e.clientY-previousY)*0.005
+ ));
+
+ previousX=e.clientX;
+ previousY=e.clientY;
+});
+
+renderer.domElement.addEventListener('wheel',e=>{
+ e.preventDefault();
+ distance=Math.max(9,Math.min(25,distance+e.deltaY*0.015));
+},{passive:false});
+
+// Größe anpassen
+function resize(){
+ const w=container.clientWidth;
+ const h=container.clientHeight;
+ if(!w||!h)return;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h);
+}
+
+new ResizeObserver(resize).observe(container);
+resize();
+
+// Animation
+function animate(){
+ requestAnimationFrame(animate);
+
+ camera.position.set(
+  Math.sin(rotation)*Math.cos(tilt)*distance,
+  Math.sin(tilt)*distance,
+  Math.cos(rotation)*Math.cos(tilt)*distance
+ );
+
+ camera.lookAt(0,0,0);
+ renderer.render(scene,camera);
+}
+
+animate();
+window.updateIsland3D({});
 </script>
 
 </body>
