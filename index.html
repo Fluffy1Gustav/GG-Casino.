@@ -3,229 +3,223 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GG CASINO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>GG CASINO – Game Lounge</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090909;color:#f5f0e5;font-family:Arial,sans-serif}
-header{padding:22px;text-align:center;border-bottom:1px solid #806326}
-.logo{font-size:35px;font-weight:900;color:#e8bd54;letter-spacing:3px}
-header p{color:#aaa}
-main{max-width:950px;margin:auto;padding:18px}
-.balance{background:#19150d;border:1px solid #b58b35;border-radius:14px;padding:17px;text-align:center;margin-bottom:20px}
-.balance strong{display:block;color:#eac15e;font-size:28px;margin-top:5px}
-h2{color:#eac15e}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:#171717;border:1px solid #49402d;border-radius:14px;padding:18px}
-button{background:#bd9135;color:#111;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;cursor:pointer;margin:5px 3px}
-button:hover{background:#e8bd54}
-button:disabled{opacity:.4}
-.game{display:none;margin-top:20px}
-.playing{background:#142016;border:1px solid #527b4c;border-radius:14px;padding:18px;text-align:center}
-.hand{font-size:24px;min-height:45px;margin:12px}
-.small{color:#aaa;font-size:13px}
-input{padding:12px;border-radius:8px;border:1px solid #806326;background:#111;color:white}
-footer{text-align:center;color:#777;padding:30px}
+:root{--bg:#090909;--panel:#171717;--panel2:#201b10;--gold:#e8bd54;--gold2:#bd9135;--text:#f5f0e5;--muted:#aaa;--line:#49402d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{padding:22px 16px;text-align:center;border-bottom:1px solid #806326;background:linear-gradient(180deg,#17130b,#090909)}
+.logo{font-size:clamp(27px,5vw,38px);font-weight:900;color:var(--gold);letter-spacing:3px}header p{margin:7px 0 0;color:var(--muted)}
+main{max-width:1050px;margin:auto;padding:18px}.balance{background:var(--panel2);border:1px solid var(--gold2);border-radius:16px;padding:20px;text-align:center;margin:8px 0 20px}
+.balance strong{display:block;color:var(--gold);font-size:32px;margin:6px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+h2{color:var(--gold);margin:0 0 16px;font-size:25px}h3{color:var(--gold);margin:0 0 10px}
+input{background:#101010;color:white;border:1px solid #806326;border-radius:10px;padding:13px;font-size:16px;max-width:100%;width:240px}
+button{background:var(--gold2);color:#111;border:0;border-radius:10px;padding:12px 17px;font-weight:800;font-size:15px;cursor:pointer;margin:4px}
+button:hover{background:var(--gold)}button:disabled{opacity:.4;cursor:not-allowed}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}
+.card p{color:#ddd;line-height:1.45;min-height:44px}.card h3{font-size:23px}
+.game{display:none;margin-top:18px}.game.active{display:block}.message{color:var(--gold);min-height:24px;margin:12px 0;font-weight:bold}
+.hand{display:flex;flex-wrap:wrap;gap:8px;min-height:76px;margin:12px 0}.playing-card{background:#f8f5ed;color:#171717;border-radius:10px;width:54px;height:72px;display:grid;place-items:center;font-size:23px;font-weight:bold;box-shadow:0 2px 6px #0008}
+.stats{color:var(--muted);font-size:14px}.big{font-size:48px;text-align:center;margin:14px}
+footer{text-align:center;color:#777;padding:25px;font-size:13px}
+@media(max-width:600px){main{padding:12px}.panel{padding:16px}.balance strong{font-size:28px}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">GG CASINO</div>
- <p>Deine Spielewelt · Gustav Coins · Nur Spielpunkte</p>
-</header>
-
+<header><div class="logo">GG CASINO</div><p>Deine Game Lounge · Spiele nur zum Spaß mit virtuellen Punkten</p></header>
 <main>
- <div class="balance">
-  Willkommen, <b id="username">Spieler</b>!
-  <strong><span id="coins">10.000</span> GC</strong>
-  <div class="small">Dein virtueller Kontostand</div>
- </div>
+<section class="balance">Willkommen, <b id="welcomeName">Spieler</b>!<strong><span id="coins">10.000</span> GC</strong><span class="stats">Dein virtueller Kontostand</span></section>
 
- <div class="card">
-  <h2>Dein Profil</h2>
-  <input id="nameInput" maxlength="18" placeholder="Dein Spielername">
-  <button onclick="changeName()">Namen speichern</button>
- </div>
+<section class="panel">
+<h2>Dein Profil</h2>
+<input id="username" maxlength="18" placeholder="Dein Spielername">
+<button onclick="saveName()">Namen speichern</button>
+<div class="message" id="profileMessage"></div>
+<div class="stats">Dein Name und Spielstand werden auf diesem Gerät im Browser gespeichert.</div>
+</section>
 
- <h2>🎮 Spiele</h2>
- <div class="games">
-  <div class="card">
-   <h2>🃏 Blackjack</h2>
-   <p>Spiele eine Runde gegen den Dealer und sammle Punkte.</p>
-   <button onclick="openGame('blackjack')">Spielen</button>
-  </div>
-  <div class="card">
-   <h2>🏰 Karten-Tycoon</h2>
-   <p>Sammle Karten und baue deinen Tycoon aus.</p>
-   <button onclick="openGame('tycoon')">Spielen</button>
-  </div>
-  <div class="card">
-   <h2>🦝 Raccoon World</h2>
-   <p>Hilf deinem Waschbären beim Sammeln von Snacks!</p>
-   <button onclick="openGame('raccoon')">Spielen</button>
-  </div>
- </div>
+<h2>🎮 Spiele</h2>
+<section class="games">
+<article class="card"><h3>🃏 Blackjack</h3><p>Spiele eine Kartenrunde gegen den Dealer. Sammle Punkte und knacke 21!</p><button onclick="openGame('blackjack')">Spielen</button></article>
+<article class="card"><h3>🏰 Karten-Tycoon</h3><p>Sammle Karten, baue deinen Laden aus und verdiene virtuelle GC.</p><button onclick="openGame('tycoon')">Spielen</button></article>
+<article class="card"><h3>🦝 Raccoon World</h3><p>Hilf deinem Waschbären beim Sammeln von Snacks und verbessere seine Welt.</p><button onclick="openGame('raccoon')">Spielen</button></article>
+</section>
 
- <section id="blackjack" class="game card">
-  <h2>🃏 Blackjack</h2>
-  <div class="playing">
-   <h3>Deine Karten</h3>
-   <div id="playerHand" class="hand">-</div>
-   <div id="playerScore">Punkte: 0</div>
-   <h3>Dealer</h3>
-   <div id="dealerHand" class="hand">-</div>
-   <div id="dealerScore">Punkte: 0</div>
-   <p id="bjMessage">Starte eine neue Runde!</p>
-   <button onclick="newBlackjack()">Neue Runde</button>
-   <button id="hitBtn" onclick="hit()">Karte ziehen</button>
-   <button id="standBtn" onclick="stand()">Halten</button>
-  </div>
-  <button onclick="closeGames()">Zurück</button>
- </section>
+<section id="blackjack" class="panel game">
+<h2>🃏 Blackjack</h2>
+<p>Ein Karten-Punktespiel: Es werden keine GC eingesetzt oder verloren.</p>
+<b>Deine Karten</b><div class="hand" id="playerHand"></div>
+<span class="stats" id="playerTotal">Punkte: 0</span>
+<div style="margin-top:15px"><b>Dealer</b><div class="hand" id="dealerHand"></div>
+<span class="stats" id="dealerTotal">Punkte: 0</span></div>
+<div class="message" id="bjMessage">Starte eine neue Runde!</div>
+<button id="hitBtn" onclick="hit()">Karte ziehen</button>
+<button id="standBtn" onclick="stand()">Halten</button>
+<button onclick="newRound()">Neue Runde</button>
+<button onclick="closeGames()">Zurück</button>
+<p class="stats">Gewonnene Runden: <span id="bjWins">0</span></p>
+</section>
 
- <section id="tycoon" class="game card">
-  <h2>🏰 Karten-Tycoon</h2>
-  <div class="playing">
-   <div style="font-size:55px">🏰</div>
-   <h3>Dein Kartenladen</h3>
-   <p>Dein Laden verdient automatisch Spielpunkte.</p>
-   <p>Level: <b id="level">1</b></p>
-   <p>Verdienst pro Klick: <b id="income">25</b> GC</p>
-   <button onclick="collectTycoon()">Münzen einsammeln</button>
-   <button onclick="upgradeTycoon()">Upgrade (500 GC)</button>
-   <p id="tycoonMessage"></p>
-  </div>
-  <button onclick="closeGames()">Zurück</button>
- </section>
+<section id="tycoon" class="panel game">
+<h2>🏰 Karten-Tycoon</h2>
+<p>Dein Kartenladen produziert GC. Sammle Einnahmen und kaufe Upgrades.</p>
+<div class="big">🏪</div>
+<p><b>Laden-Level:</b> <span id="tycoonLevel">1</span></p>
+<p><b>GC pro Klick:</b> <span id="tycoonRate">25</span> GC</p>
+<button onclick="collectTycoon()">Einnahmen einsammeln</button>
+<button onclick="upgradeTycoon()">Upgrade kaufen (500 GC)</button>
+<div class="message" id="tycoonMessage"></div>
+<button onclick="closeGames()">Zurück</button>
+</section>
 
- <section id="raccoon" class="game card">
-  <h2>🦝 Raccoon World</h2>
-  <div class="playing">
-   <div style="font-size:90px">🦝</div>
-   <h3>Füttere deinen Waschbären!</h3>
-   <p>Gesammelte Snacks: <b id="snacks">0</b></p>
-   <button style="font-size:20px" onclick="feedRaccoon()">🍪 Snack sammeln</button>
-   <p id="raccoonMessage">Dein Waschbär wartet auf dich!</p>
-  </div>
-  <button onclick="closeGames()">Zurück</button>
- </section>
+<section id="raccoon" class="panel game">
+<h2>🦝 Raccoon World</h2>
+<p>Dein Waschbär liebt Snacks. Sammle Snacks und verdiene kleine Bonuspunkte.</p>
+<div class="big" id="raccoonFace">🦝</div>
+<p style="text-align:center"><b>Gesammelte Snacks:</b> <span id="snacks">0</span></p>
+<div style="text-align:center"><button onclick="feedRaccoon()">Snack sammeln (+10 GC)</button></div>
+<div class="message" id="raccoonMessage"></div>
+<button onclick="closeGames()">Zurück</button>
+</section>
+
+<section class="panel">
+<h2>📊 Deine Statistiken</h2>
+<p>Blackjack-Rundensiege: <b id="statsWins">0</b></p>
+<p>Tycoon-Level: <b id="statsLevel">1</b></p>
+<p>Raccoon-Snacks: <b id="statsSnacks">0</b></p>
+<button onclick="resetData()" style="background:#5b3028;color:white">Spielstand zurücksetzen</button>
+</section>
 </main>
-
-<footer>
- GG CASINO · Nur virtuelle Spielpunkte · Kein Echtgeld
-</footer>
+<footer>GG CASINO · Virtuelle Spielpunkte ohne Echtgeld, Einzahlungen oder Auszahlungen.</footer>
 
 <script>
-const saved = JSON.parse(localStorage.getItem("ggSave") || "null");
-let data = saved || {
- coins:10000,
- name:"Spieler",
- level:1,
- snacks:0
-};
+const KEY='ggCasinoArcade_v2';
+let data={name:'',coins:10000,level:1,snacks:0,wins:0};
+try{
+ const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved==='object')data={...data,...saved};
+}catch(e){}
 
+function fmt(n){return Number(n).toLocaleString('de-DE')}
 function save(){
- localStorage.setItem("ggSave",JSON.stringify(data));
+ try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
  update();
 }
 function update(){
- document.getElementById("coins").textContent=data.coins.toLocaleString("de-DE");
- document.getElementById("username").textContent=data.name;
- document.getElementById("level").textContent=data.level;
- document.getElementById("income").textContent=data.level*25;
- document.getElementById("snacks").textContent=data.snacks;
+ document.getElementById('coins').textContent=fmt(data.coins);
+ document.getElementById('welcomeName').textContent=data.name||'Spieler';
+ document.getElementById('username').value=data.name||'';
+ document.getElementById('bjWins').textContent=data.wins;
+ document.getElementById('tycoonLevel').textContent=data.level;
+ document.getElementById('tycoonRate').textContent=data.level*25;
+ document.getElementById('snacks').textContent=data.snacks;
+ document.getElementById('statsWins').textContent=data.wins;
+ document.getElementById('statsLevel').textContent=data.level;
+ document.getElementById('statsSnacks').textContent=data.snacks;
 }
-function changeName(){
- const n=document.getElementById("nameInput").value.trim();
- if(n.length<2){alert("Bitte mindestens 2 Zeichen eingeben.");return;}
- data.name=n;
- save();
+function saveName(){
+ const n=document.getElementById('username').value.trim();
+ if(!n){document.getElementById('profileMessage').textContent='Bitte gib einen Namen ein.';return}
+ data.name=n;save();
+ document.getElementById('profileMessage').textContent='Spielername gespeichert!';
 }
 function openGame(id){
  closeGames();
- document.getElementById(id).style.display="block";
+ document.getElementById(id).classList.add('active');
+ if(id==='blackjack'&&!bj.active)newRound();
 }
 function closeGames(){
- document.querySelectorAll(".game").forEach(g=>g.style.display="none");
+ document.querySelectorAll('.game').forEach(x=>x.classList.remove('active'));
+}
+function resetData(){
+ if(confirm('Möchtest du deinen lokalen Spielstand wirklich zurücksetzen?')){
+  data={name:'',coins:10000,level:1,snacks:0,wins:0};
+  save();closeGames();
+  document.getElementById('profileMessage').textContent='Spielstand zurückgesetzt.';
+ }
 }
 
-// Blackjack
-let player=[],dealer=[],finished=true;
-const symbols=["♠","♥","♦","♣"];
-function drawCard(){
- return {v:Math.floor(Math.random()*13)+1,s:symbols[Math.floor(Math.random()*4)]};
+let deck=[],player=[],dealer=[],bj={active:false};
+function makeDeck(){
+ const suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+ deck=[];
+ for(const s of suits)for(const r of ranks)deck.push({r,s});
+ for(let i=deck.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [deck[i],deck[j]]=[deck[j],deck[i]];
+ }
 }
-function cardName(c){
- let n=c.v===1?"A":c.v===11?"J":c.v===12?"Q":c.v===13?"K":c.v;
- return n+c.s;
-}
-function score(hand){
+function value(hand){
  let total=0,aces=0;
- hand.forEach(c=>{
-  if(c.v===1){total+=11;aces++;}
-  else total+=Math.min(c.v,10);
- });
- while(total>21&&aces>0){total-=10;aces--;}
+ for(const c of hand){
+  if(c.r==='A'){total+=11;aces++}
+  else if(['J','Q','K'].includes(c.r))total+=10;
+  else total+=Number(c.r);
+ }
+ while(total>21&&aces){total-=10;aces--}
  return total;
 }
-function displayHands(){
- document.getElementById("playerHand").textContent=player.map(cardName).join("  ");
- document.getElementById("dealerHand").textContent=dealer.map(cardName).join("  ");
- document.getElementById("playerScore").textContent="Punkte: "+score(player);
- document.getElementById("dealerScore").textContent="Punkte: "+score(dealer);
+function draw(hand){hand.push(deck.pop())}
+function renderHand(id,hand){
+ document.getElementById(id).innerHTML=hand.map(c=>`<div class="playing-card">${c.r}${c.s}</div>`).join('');
 }
-function newBlackjack(){
- player=[drawCard(),drawCard()];
- dealer=[drawCard(),drawCard()];
- finished=false;
- document.getElementById("bjMessage").textContent="Du bist dran!";
- document.getElementById("hitBtn").disabled=false;
- document.getElementById("standBtn").disabled=false;
- displayHands();
+function renderBJ(){
+ renderHand('playerHand',player);renderHand('dealerHand',dealer);
+ document.getElementById('playerTotal').textContent='Punkte: '+value(player);
+ document.getElementById('dealerTotal').textContent='Punkte: '+(bj.active?'?':value(dealer));
+ document.getElementById('hitBtn').disabled=!bj.active;
+ document.getElementById('standBtn').disabled=!bj.active;
 }
-function finishBlackjack(){
- finished=true;
- document.getElementById("hitBtn").disabled=true;
- document.getElementById("standBtn").disabled=true;
- let p=score(player),d=score(dealer),msg="";
- while(d<17){dealer.push(drawCard());d=score(dealer);}
- if(p>21)msg="Über 21! Der Dealer gewinnt.";
- else if(d>21||p>d){data.coins+=150;msg="Gewonnen! +150 GC 🎉";}
- else if(p===d){data.coins+=50;msg="Unentschieden! +50 GC";}
- else msg="Diesmal gewinnt der Dealer. Neue Runde?";
- document.getElementById("bjMessage").textContent=msg;
- displayHands();save();
+function newRound(){
+ makeDeck();player=[];dealer=[];
+ draw(player);draw(dealer);draw(player);draw(dealer);
+ bj.active=true;
+ document.getElementById('bjMessage').textContent='Du bist dran!';
+ renderBJ();
+ if(value(player)===21)stand();
 }
 function hit(){
- if(finished)return;
- player.push(drawCard());displayHands();
- if(score(player)>=21)finishBlackjack();
+ if(!bj.active)return;
+ draw(player);
+ if(value(player)>=21)finishBJ();
+ else renderBJ();
 }
-function stand(){if(!finished)finishBlackjack();}
-document.getElementById("hitBtn").disabled=true;
-document.getElementById("standBtn").disabled=true;
-
-// Tycoon
+function stand(){
+ if(!bj.active)return;
+ while(value(dealer)<17)draw(dealer);
+ finishBJ();
+}
+function finishBJ(){
+ bj.active=false;
+ const p=value(player),d=value(dealer);
+ let msg;
+ if(p>21)msg='Über 21 – Dealer gewinnt diese Runde.';
+ else if(d>21||p>d){msg='Du hast gewonnen! +1 Rundensieg.';data.wins++}
+ else if(p===d)msg='Unentschieden!';
+ else msg='Dealer gewinnt diese Runde.';
+ document.getElementById('bjMessage').textContent=msg;
+ renderBJ();save();
+}
 function collectTycoon(){
- data.coins+=data.level*25;
- document.getElementById("tycoonMessage").textContent="+"+(data.level*25)+" GC eingesammelt!";
+ const earned=data.level*25;
+ data.coins+=earned;
+ document.getElementById('tycoonMessage').textContent='+'+earned+' GC eingesammelt!';
  save();
 }
 function upgradeTycoon(){
  if(data.coins<500){
-  document.getElementById("tycoonMessage").textContent="Du brauchst 500 GC.";
+  document.getElementById('tycoonMessage').textContent='Du brauchst 500 GC für das Upgrade.';
   return;
  }
  data.coins-=500;data.level++;
- document.getElementById("tycoonMessage").textContent="Upgrade gekauft! Dein Laden ist jetzt Level "+data.level+".";
+ document.getElementById('tycoonMessage').textContent='Upgrade gekauft! Dein Laden ist jetzt Level '+data.level+'.';
  save();
 }
-
-// Raccoon
 function feedRaccoon(){
- data.snacks++;
- data.coins+=10;
- document.getElementById("raccoonMessage").textContent="Lecker! +10 GC und ein Snack gesammelt!";
+ data.snacks++;data.coins+=10;
+ document.getElementById('raccoonFace').textContent=data.snacks%5===0?'🦝✨':'🦝';
+ document.getElementById('raccoonMessage').textContent='Lecker! +10 GC und ein Snack gesammelt!';
  save();
 }
 update();
